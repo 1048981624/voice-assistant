@@ -65,10 +65,14 @@ class Qwen3ASRTranscriber:
             }
             lang = lang_map.get(self.language, None)
 
-            # 热词注入：把 hotwords 拼成 context 提示词，让模型优先识别这些词
+            # 热词注入：context 会作为 system prompt 传给模型。
+            # 必须用自然语言指令格式，逗号列表会被模型忽略（根因！）
             context = None
             if self.hotwords:
-                context = "，".join(self.hotwords)
+                context = (
+                    "本段语音中可能出现以下专有名词，请准确识别并保留原文大小写："
+                    + "、".join(self.hotwords)
+                )
 
             results = self.model.transcribe(
                 audio=audio_path,

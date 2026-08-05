@@ -43,9 +43,11 @@
     "post_replace_regex": {
       "(?:(?<=[，。！？,.!?\\s])|(?<=^))我可把你(?=[，。！？,.!?\\s]|$)": "Work Buddy",
       "(?i)\\bwalk a party\\b": "Work Buddy",
+      "(?i)\\bwalkaparty\\b": "Work Buddy",
+      "(?i)\\bwork party\\b": "Work Buddy",
+      "(?i)\\bworkparty\\b": "Work Buddy",
       "(?i)\\bwork buddy\\b": "Work Buddy",
-      "(?i)\\bworkbuddy\\b": "Work Buddy",
-      "(?i)\\bwalkaparty\\b": "Work Buddy"
+      "(?i)\\bworkbuddy\\b": "Work Buddy"
     }
   },
   "audio": {
