@@ -9,7 +9,8 @@
     "engine": "qwen3_asr",
     "model_path": "D:\\voice_bat_models\\qwen3-asr-1.7b",
     "language": "zh",
-    "device": "cuda"
+    "device": "cuda",
+    "hotwords": []
   },
   "audio": {
     "sample_rate": 16000,

@@ -7,10 +7,12 @@ import torch
 class Qwen3ASRTranscriber:
     """Qwen3-ASR 语音转文字引擎"""
 
-    def __init__(self, model_path: str, language: str = "zh", device: str = "cuda"):
+    def __init__(self, model_path: str, language: str = "zh", device: str = "cuda",
+                 hotwords: list = None):
         self.language = language
         self.model_path = model_path
         self.device = device
+        self.hotwords = list(hotwords or [])
         self.model = None
         self._load_model()
 
@@ -60,8 +62,14 @@ class Qwen3ASRTranscriber:
             }
             lang = lang_map.get(self.language, None)
 
+            # 热词注入：把 hotwords 拼成 context 提示词，让模型优先识别这些词
+            context = None
+            if self.hotwords:
+                context = "，".join(self.hotwords)
+
             results = self.model.transcribe(
                 audio=audio_path,
+                context=context,
                 language=lang,
             )
             return results[0].text.strip()

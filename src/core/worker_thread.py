@@ -87,6 +87,7 @@ class WorkerThread:
                     model_path=self.config.asr_model_path,
                     language=self.config.asr_language,
                     device=self.config.asr_device,
+                    hotwords=self.config.asr_hotwords,
                 )
             else:
                 raise ValueError(f"未知 ASR 引擎: {engine}")

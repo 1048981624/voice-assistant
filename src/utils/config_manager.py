@@ -16,7 +16,8 @@ DEFAULT_CONFIG = {
         "engine": "qwen3_asr",
         "model_path": "D:\\voice_bat_models\\qwen3-asr-1.7b",
         "language": "zh",
-        "device": "cuda"
+        "device": "cuda",
+        "hotwords": []
     },
     "audio": {
         "sample_rate": 16000,
@@ -123,6 +124,12 @@ class ConfigManager:
     @property
     def asr_device(self) -> str:
         return str(self.get("asr", "device", default="cuda"))
+
+    @property
+    def asr_hotwords(self) -> list:
+        """ASR 热词列表（注入 context，提升人名/术语识别率）"""
+        hw = self.get("asr", "hotwords", default=[])
+        return list(hw) if isinstance(hw, list) else []
 
     # ── Audio ────────────────────────────────────
     @property
