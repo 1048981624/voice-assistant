@@ -8,11 +8,12 @@ class Qwen3ASRTranscriber:
     """Qwen3-ASR 语音转文字引擎"""
 
     def __init__(self, model_path: str, language: str = "zh", device: str = "cuda",
-                 hotwords: list = None):
+                 hotwords: list = None, post_replace: dict = None):
         self.language = language
         self.model_path = model_path
         self.device = device
         self.hotwords = list(hotwords or [])
+        self.post_replace = dict(post_replace or {})
         self.model = None
         self._load_model()
 
@@ -72,10 +73,22 @@ class Qwen3ASRTranscriber:
                 context=context,
                 language=lang,
             )
-            return results[0].text.strip()
+            text = results[0].text.strip()
+            # 后处理纠错（兜底：模型没识别对时的最终修正）
+            text = self._apply_post_replace(text)
+            return text
 
         except Exception as e:
             raise RuntimeError(f"Qwen3-ASR 转写失败: {e}")
+
+    def _apply_post_replace(self, text: str) -> str:
+        """后处理纠错：把常见误识别替换成正确词"""
+        if not text or not self.post_replace:
+            return text
+        # 按长度降序替换，避免短词误伤
+        for wrong in sorted(self.post_replace.keys(), key=len, reverse=True):
+            text = text.replace(wrong, self.post_replace[wrong])
+        return text
 
     def get_device_info(self) -> str:
         """获取当前使用的设备信息"""

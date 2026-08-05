@@ -10,7 +10,27 @@
     "model_path": "D:\\voice_bat_models\\qwen3-asr-1.7b",
     "language": "zh",
     "device": "cuda",
-    "hotwords": []
+    "hotwords": [
+      "OpenAI", "GPT", "ChatGPT", "Anthropic", "Claude", "Opus", "Sonnet", "Haiku",
+      "Google", "Gemini", "Meta", "Llama", "xAI", "Grok",
+      "DeepSeek", "Qwen", "Kimi", "GLM", "MiniMax", "Mistral",
+      "Copilot", "Codex", "Cursor", "Windsurf", "Cohere", "NVIDIA",
+      "通义千问", "文心一言", "豆包", "混元", "盘古", "星火", "Kimi",
+      "Ollama", "FireRedASR", "Qwen3-ASR", "GitHub", "VS Code",
+      "智能体", "大模型", "Agent", "AGI", "多模态", "RAG"
+    ],
+    "post_replace": {
+      "千万": "Qwen",
+      "千问": "Qwen",
+      "GPT-5": "GPT-5",
+      "GPT-5.5": "GPT-5.5",
+      "claude": "Claude",
+      "LLM": "LLM",
+      "agent": "Agent",
+      "API": "API",
+      "GUI": "GUI",
+      "GPU": "GPU"
+    }
   },
   "audio": {
     "sample_rate": 16000,

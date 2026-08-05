@@ -17,7 +17,8 @@ DEFAULT_CONFIG = {
         "model_path": "D:\\voice_bat_models\\qwen3-asr-1.7b",
         "language": "zh",
         "device": "cuda",
-        "hotwords": []
+        "hotwords": [],
+        "post_replace": {}
     },
     "audio": {
         "sample_rate": 16000,
@@ -130,6 +131,12 @@ class ConfigManager:
         """ASR 热词列表（注入 context，提升人名/术语识别率）"""
         hw = self.get("asr", "hotwords", default=[])
         return list(hw) if isinstance(hw, list) else []
+
+    @property
+    def asr_post_replace(self) -> dict:
+        """转写后纠错映射（兜底，如 千万→Qwen）"""
+        pr = self.get("asr", "post_replace", default={})
+        return dict(pr) if isinstance(pr, dict) else {}
 
     # ── Audio ────────────────────────────────────
     @property
