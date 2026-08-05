@@ -18,7 +18,7 @@
       "通义千问", "文心一言", "豆包", "混元", "盘古", "星火", "Kimi",
       "Ollama", "FireRedASR", "Qwen3-ASR", "GitHub", "VS Code",
       "智能体", "大模型", "Agent", "AGI", "多模态", "RAG",
-      "WorkBuddy", "TRAE", "Coze", "扣子", "元器", "元宝", "ima",
+      "WorkBuddy", "Work Buddy", "TRAE", "Coze", "扣子", "元器", "元宝", "ima",
       "百炼", "通义", "通义灵码", "钉钉", "夸克", "千帆", "文心",
       "文小言", "Comate", "即梦", "MarsCode", "飞书", "小艺",
       "海螺", "智谱", "清言", "清流", "Dify", "Manus", "天工",
@@ -39,6 +39,9 @@
       "扣子": "Coze",
       "元器": "元器",
       "扣次": "Coze"
+    },
+    "post_replace_regex": {
+      "(?:(?<=[，。！？,.!?\\s])|(?<=^))我可把你(?=[，。！？,.!?\\s]|$)": "Work Buddy"
     }
   },
   "audio": {

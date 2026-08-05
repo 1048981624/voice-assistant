@@ -138,6 +138,12 @@ class ConfigManager:
         pr = self.get("asr", "post_replace", default={})
         return dict(pr) if isinstance(pr, dict) else {}
 
+    @property
+    def asr_post_replace_regex(self) -> dict:
+        """转写后纠错正则规则（带边界，防误伤中文）"""
+        pr = self.get("asr", "post_replace_regex", default={})
+        return dict(pr) if isinstance(pr, dict) else {}
+
     # ── Audio ────────────────────────────────────
     @property
     def audio_sample_rate(self) -> int:

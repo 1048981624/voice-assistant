@@ -89,6 +89,7 @@ class WorkerThread:
                     device=self.config.asr_device,
                     hotwords=self.config.asr_hotwords,
                     post_replace=self.config.asr_post_replace,
+                    post_replace_regex=self.config.asr_post_replace_regex,
                 )
             else:
                 raise ValueError(f"未知 ASR 引擎: {engine}")

@@ -8,12 +8,14 @@ class Qwen3ASRTranscriber:
     """Qwen3-ASR 语音转文字引擎"""
 
     def __init__(self, model_path: str, language: str = "zh", device: str = "cuda",
-                 hotwords: list = None, post_replace: dict = None):
+                 hotwords: list = None, post_replace: dict = None,
+                 post_replace_regex: dict = None):
         self.language = language
         self.model_path = model_path
         self.device = device
         self.hotwords = list(hotwords or [])
         self.post_replace = dict(post_replace or {})
+        self.post_replace_regex = dict(post_replace_regex or {})
         self.model = None
         self._load_model()
 
@@ -82,12 +84,28 @@ class Qwen3ASRTranscriber:
             raise RuntimeError(f"Qwen3-ASR 转写失败: {e}")
 
     def _apply_post_replace(self, text: str) -> str:
-        """后处理纠错：把常见误识别替换成正确词"""
-        if not text or not self.post_replace:
+        """后处理纠错：把常见误识别替换成正确词
+
+        优先级：
+        1. regex 规则（带边界，避免误伤正常中文）
+        2. 普通字符串替换（按长度降序）
+        """
+        if not text:
             return text
-        # 按长度降序替换，避免短词误伤
-        for wrong in sorted(self.post_replace.keys(), key=len, reverse=True):
-            text = text.replace(wrong, self.post_replace[wrong])
+
+        # 1. 正则规则（支持 lookbehind/lookahead 边界）
+        if self.post_replace_regex:
+            import re
+            for pattern, repl in self.post_replace_regex.items():
+                try:
+                    text = re.sub(pattern, repl, text)
+                except re.error:
+                    pass
+
+        # 2. 普通替换
+        if self.post_replace:
+            for wrong in sorted(self.post_replace.keys(), key=len, reverse=True):
+                text = text.replace(wrong, self.post_replace[wrong])
         return text
 
     def get_device_info(self) -> str:
