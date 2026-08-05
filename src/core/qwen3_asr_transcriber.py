@@ -1,0 +1,77 @@
+"""Qwen3-ASR 转写模块 - 使用 Qwen3-ASR-1.7B 进行语音转文字"""
+
+import os
+import torch
+
+
+class Qwen3ASRTranscriber:
+    """Qwen3-ASR 语音转文字引擎"""
+
+    def __init__(self, model_path: str, language: str = "zh", device: str = "cuda"):
+        self.language = language
+        self.model_path = model_path
+        self.device = device
+        self.model = None
+        self._load_model()
+
+    def _load_model(self):
+        """加载 Qwen3-ASR 模型"""
+        try:
+            if not os.path.exists(self.model_path):
+                raise FileNotFoundError(f"模型路径不存在: {self.model_path}")
+
+            print(f"Qwen3-ASR 模型路径: {self.model_path}")
+            print("正在加载模型: Qwen3-ASR-1.7B")
+            print(f"设备: {self.device}")
+
+            from qwen_asr import Qwen3ASRModel
+
+            device_map = f"{self.device}:0" if self.device == "cuda" else self.device
+            self.model = Qwen3ASRModel.from_pretrained(
+                self.model_path,
+                dtype=torch.bfloat16,
+                device_map=device_map,
+            )
+            print(f"Qwen3-ASR 模型加载完成 (设备: {self.device})")
+
+        except ImportError:
+            raise RuntimeError(
+                "请先安装 qwen-asr 包: pip install -U qwen-asr"
+            )
+        except Exception as e:
+            raise RuntimeError(f"Qwen3-ASR 模型加载失败: {e}")
+
+    def transcribe(self, audio_path: str) -> str:
+        """转写音频文件，返回文本"""
+        if not self.model:
+            raise RuntimeError("Qwen3-ASR 模型未加载")
+
+        if not os.path.exists(audio_path):
+            raise FileNotFoundError(f"音频文件不存在: {audio_path}")
+
+        try:
+            # 语言映射
+            lang_map = {
+                "zh": "Chinese",
+                "en": "English",
+                "yue": "Cantonese",
+                "ja": "Japanese",
+                "ko": "Korean",
+            }
+            lang = lang_map.get(self.language, None)
+
+            results = self.model.transcribe(
+                audio=audio_path,
+                language=lang,
+            )
+            return results[0].text.strip()
+
+        except Exception as e:
+            raise RuntimeError(f"Qwen3-ASR 转写失败: {e}")
+
+    def get_device_info(self) -> str:
+        """获取当前使用的设备信息"""
+        if self.device == "cuda" and torch.cuda.is_available():
+            gpu_name = torch.cuda.get_device_name(0)
+            return f"CUDA ({gpu_name})"
+        return "CPU"

@@ -1,0 +1,35 @@
+{
+  "ollama": {
+    "base_url": "http://localhost:11434",
+    "model": "qwen3.5:9b",
+    "timeout": 60,
+    "refiner_enabled": false
+  },
+  "asr": {
+    "engine": "firered_asr",
+    "model_path": "D:\\voice_bat_models\\FireRedASR2-AED",
+    "language": "zh",
+    "device": "cuda"
+  },
+  "audio": {
+    "sample_rate": 16000,
+    "channels": 1
+  },
+  "keyboard": {
+    "type_delay_ms": 20,
+    "hotkey": "win+z"
+  },
+  "ui": {
+    "theme": "gradient",
+    "alpha": 0.95,
+    "auto_snap": true,
+    "snap_threshold_px": 30
+  },
+  "history": {
+    "enabled": true,
+    "max_items": 50,
+    "persist_path": ""
+  },
+  "auto_start": false,
+  "log_level": "INFO"
+}
