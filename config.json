@@ -6,8 +6,8 @@
     "refiner_enabled": false
   },
   "asr": {
-    "engine": "firered_asr",
-    "model_path": "D:\\voice_bat_models\\FireRedASR2-AED",
+    "engine": "qwen3_asr",
+    "model_path": "D:\\voice_bat_models\\qwen3-asr-1.7b",
     "language": "zh",
     "device": "cuda"
   },
