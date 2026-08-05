@@ -17,7 +17,13 @@
       "Copilot", "Codex", "Cursor", "Windsurf", "Cohere", "NVIDIA",
       "通义千问", "文心一言", "豆包", "混元", "盘古", "星火", "Kimi",
       "Ollama", "FireRedASR", "Qwen3-ASR", "GitHub", "VS Code",
-      "智能体", "大模型", "Agent", "AGI", "多模态", "RAG"
+      "智能体", "大模型", "Agent", "AGI", "多模态", "RAG",
+      "WorkBuddy", "TRAE", "Coze", "扣子", "元器", "元宝", "ima",
+      "百炼", "通义", "通义灵码", "钉钉", "夸克", "千帆", "文心",
+      "文小言", "Comate", "即梦", "MarsCode", "飞书", "小艺",
+      "海螺", "智谱", "清言", "清流", "Dify", "Manus", "天工",
+      "日日新", "伏羲", "百川", "Baichuan", "Yi", "零一万物",
+      "星辰", "ADP", "CodeBuddy"
     ],
     "post_replace": {
       "千万": "Qwen",
@@ -29,7 +35,10 @@
       "agent": "Agent",
       "API": "API",
       "GUI": "GUI",
-      "GPU": "GPU"
+      "GPU": "GPU",
+      "扣子": "Coze",
+      "元器": "元器",
+      "扣次": "Coze"
     }
   },
   "audio": {
