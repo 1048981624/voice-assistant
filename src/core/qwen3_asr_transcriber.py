@@ -87,18 +87,18 @@ class Qwen3ASRTranscriber:
         """后处理纠错：把常见误识别替换成正确词
 
         优先级：
-        1. regex 规则（带边界，避免误伤正常中文）
+        1. regex 规则（带边界，避免误伤正常中文；忽略大小写）
         2. 普通字符串替换（按长度降序）
         """
         if not text:
             return text
 
-        # 1. 正则规则（支持 lookbehind/lookahead 边界）
+        # 1. 正则规则（支持 lookbehind/lookahead 边界，IGNORECASE 兜英文变体大小写）
         if self.post_replace_regex:
             import re
             for pattern, repl in self.post_replace_regex.items():
                 try:
-                    text = re.sub(pattern, repl, text)
+                    text = re.sub(pattern, repl, text, flags=re.IGNORECASE)
                 except re.error:
                     pass
 
